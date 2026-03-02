@@ -2,12 +2,12 @@
 from zipfile import ZipFile
 
 with ZipFile("whitehouse_secrets.zip") as zf:
-    AMPasswords = open("Ashley-Madison.txt", "r")
-    passwords = AMPasswords.read().split()
+    AshMadPasswords = open("Ashley-Madison.txt", "r")
+    passwords = AshMadPasswords.read().split()
     count = 0
     for x in passwords:
         try:
-            zf.extractall(pwd=x.encode("utf-8"))
+            zf.extractall(pwd=x.encode("ascii"))
             print("Password found:", x)
             break
         except:
